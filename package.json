@@ -32,5 +32,10 @@
     "typescript": "latest",
     "vite": "latest",
     "vitest": "latest"
+  },
+  "msw": {
+    "workerDirectory": [
+      "public"
+    ]
   }
 }

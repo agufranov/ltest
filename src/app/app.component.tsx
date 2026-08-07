@@ -1,9 +1,13 @@
+import { QueryClientProvider } from '@tanstack/react-query'
+import { RouterProvider } from '@tanstack/react-router'
+
+import { queryClient } from './query-client'
+import { router } from './router'
+
 export function App() {
   return (
-    <main className="welcome">
-      <p className="eyebrow">Логистика без лишнего шума</p>
-      <h1>Грузовые аукционы</h1>
-      <p>Рабочее пространство перевозчика</p>
-    </main>
+    <QueryClientProvider client={queryClient}>
+      <RouterProvider router={router} />
+    </QueryClientProvider>
   )
 }

@@ -28,7 +28,10 @@ export function AuctionFilters({ search, onChange }: AuctionFiltersProps) {
   useEffect(() => setDraft(search), [search])
 
   const update = (key: keyof AuctionSearch, value: unknown) => {
-    setDraft((current) => ({ ...current, [key]: value || undefined }))
+    const normalized = value === '' || (Array.isArray(value) && value.length === 0)
+      ? undefined
+      : value
+    setDraft((current) => ({ ...current, [key]: normalized }))
   }
 
   const submit = (event: FormEvent) => {

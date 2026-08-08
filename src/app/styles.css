@@ -187,8 +187,43 @@ a { color: inherit; }
 .detail-skeleton span { min-height: 240px; border-radius: 22px; background: linear-gradient(90deg, #e8ece6 25%, #f6f8f3 50%, #e8ece6 75%); background-size: 200% 100%; animation: shimmer 1.3s infinite; }
 .detail-skeleton span:first-child { grid-column: 1 / -1; min-height: 230px; }
 
+.bet-page { max-width: 1120px; }
+.bet-layout { display: grid; grid-template-columns: minmax(0, 1fr) 330px; overflow: hidden; border: 1px solid var(--line); border-radius: 26px; background: var(--paper); box-shadow: var(--shadow); }
+.bet-panel { padding: clamp(28px, 5vw, 58px); }
+.bet-panel h1 { margin: 7px 0 12px; font-family: 'Unbounded', sans-serif; font-size: clamp(2rem, 5vw, 3.5rem); letter-spacing: -.04em; }
+.bet-panel__lead { max-width: 530px; margin: 0 0 30px; color: var(--muted); }
+.bet-form { max-width: 540px; }
+.bet-hint { display: grid; gap: 3px; margin-bottom: 20px; padding: 17px; border-radius: 14px; background: #edf3ed; }
+.bet-hint span { color: var(--muted); font-size: 11px; }
+.bet-hint strong { font-family: 'Unbounded', sans-serif; font-size: 19px; }
+.bet-hint p { margin: 3px 0 0; color: var(--muted); font-size: 11px; }
+.field--large input:not([type='checkbox']) { height: 58px; padding: 0 15px; border-radius: 13px; font-family: 'Unbounded', sans-serif; font-size: 22px; }
+.field-error { color: #b83a2b; font-size: 11px; font-weight: 700; }
+.checkbox-card { display: flex; align-items: flex-start; gap: 12px; margin: 18px 0; padding: 14px; border: 1px solid var(--line); border-radius: 12px; cursor: pointer; }
+.checkbox-card input { width: 18px; height: 18px; accent-color: var(--green); }
+.checkbox-card span { display: grid; gap: 2px; }
+.checkbox-card strong { font-size: 13px; }
+.checkbox-card small { color: var(--muted); font-size: 10px; }
+.button--wide { width: 100%; min-height: 50px; }
+.form-note { margin: 11px 10px 0; color: var(--muted); font-size: 9px; text-align: center; }
+.bet-closed { min-height: 250px; border: 1px dashed var(--line); border-radius: 15px; }
+.bet-summary { padding: 34px 28px; color: #fff; background: var(--ink); }
+.bet-summary .badge { color: #344a3b; background: #ddf13c; }
+.bet-summary h2 { margin: 15px 0 26px; font-family: 'Unbounded', sans-serif; font-size: 24px; }
+.bet-summary .detail-list > div { border-color: #354039; }
+.bet-summary .detail-list dt { color: #98a49b; }
+.summary-route { display: grid; gap: 6px; margin-bottom: 31px; font-size: 17px; }
+.summary-route span { color: #ddf13c; }
+.toast-viewport { position: fixed; z-index: 100; right: 20px; bottom: 20px; display: grid; width: min(360px, calc(100vw - 28px)); gap: 9px; }
+.toast { display: grid; grid-template-columns: 28px 1fr 28px; align-items: center; gap: 8px; padding: 13px; border-radius: 13px; color: #fff; background: var(--green); box-shadow: 0 13px 35px rgba(15, 30, 21, .2); animation: toast-in .2s ease-out; }
+.toast--error { background: #a63d2f; }
+.toast > span { display: grid; width: 27px; height: 27px; place-items: center; border-radius: 50%; background: rgba(255,255,255,.16); font-weight: 700; }
+.toast p { margin: 0; font-size: 12px; font-weight: 700; }
+.toast button { border: 0; color: #fff; background: transparent; cursor: pointer; font-size: 20px; }
+
 @keyframes shimmer { to { background-position: -200% 0; } }
 @keyframes pulse { 50% { opacity: .25; } }
+@keyframes toast-in { from { opacity: 0; transform: translateY(8px); } }
 
 @media (max-width: 920px) {
   .auctions-layout { display: block; }
@@ -199,6 +234,10 @@ a { color: inherit; }
   .filter-backdrop { position: fixed; z-index: 40; inset: 0; display: block; width: 100%; height: 100%; border: 0; background: rgba(10, 18, 13, .5); }
   .detail-grid { grid-template-columns: 1fr; }
   .detail-sidebar { position: static; grid-template-columns: repeat(3, 1fr); }
+  .bet-layout { grid-template-columns: 1fr; }
+  .bet-summary { grid-row: 1; }
+  .bet-summary .detail-list { display: none; }
+  .summary-route { margin-bottom: 0; }
 }
 
 @media (max-width: 620px) {
@@ -223,4 +262,7 @@ a { color: inherit; }
   .detail-list--three { grid-template-columns: 1fr 1fr; }
   .detail-skeleton { grid-template-columns: 1fr; }
   .detail-skeleton span:first-child { grid-column: auto; }
+  .bet-panel { padding: 27px 20px; }
+  .bet-summary { padding: 24px 20px; }
+  .toast-viewport { right: 14px; bottom: 14px; }
 }

@@ -1,5 +1,7 @@
 import { Link, Outlet } from '@tanstack/react-router'
 
+import { ToastViewport } from '../shared/ui/toast/toast-viewport.component'
+
 export function RootLayout() {
   return (
     <div className="app-shell">
@@ -14,6 +16,7 @@ export function RootLayout() {
         </div>
       </header>
       <Outlet />
+      <ToastViewport />
     </div>
   )
 }
